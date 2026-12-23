@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>紅貓多元生存伺服器 - 會員贊助</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --card-sub: #252525;
+            --text-main: #e8e8e8;
+            --text-muted: #a0a0a0;
+            --accent: #ff9800;
+            --accent-hover: #f57c00;
+            --gold: #ffd54f;
+            --green: #66bb6a;
+            --red: #ef5350;
+            --blue: #29b6f6;
+            --border: #333333;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', 'Microsoft JhengHei', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 1080px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+        header h1 {
+            color: var(--gold);
+            margin: 0 0 8px 0;
+            font-size: 30px;
+            letter-spacing: 1px;
+        }
+        header p {
+            color: var(--text-muted);
+            margin: 0 0 16px 0;
+            font-size: 15px;
+        }
+        .top-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .top-btn {
+            text-decoration: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .top-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .top-btn.discord {
+            background-color: #5865F2;
+            border-color: #5865F2;
+            color: #fff;
+        }
+        .top-btn.discord:hover {
+            background-color: #4752C4;
+        }
+        /* 分類按鈕 */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 26px;
+        }
+        .tab-btn {
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+        .tab-btn:hover { background-color: #2c2c2c; }
+        .tab-btn.active {
+            background-color: var(--accent);
+            color: #121212;
+            border-color: var(--accent);
+            font-weight: bold;
+        }
+        /* 區塊標題 */
+        .section-block {
+            margin-bottom: 36px;
+        }
+        .section-title {
+            font-size: 21px;
+            color: var(--gold);
+            border-left: 4px solid var(--accent);
+            padding-left: 12px;
+            margin: 0 0 16px 0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .section-warning {
+            font-size: 13px;
+            background-color: rgba(239, 83, 80, 0.15);
+            color: #ff8a80;
+            border: 1px solid rgba(239, 83, 80, 0.4);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-weight: normal;
+        }
+        /* 1. 會員方案卡片 */
+        .vip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .vip-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        .vip-card.promo {
+            border: 2px solid var(--gold);
+            background: linear-gradient(180deg, #262218 0%, #1e1e1e 100%);
+        }
+        .promo-tag {
+            background-color: var(--red);
+            color: #fff;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+        .vip-days {
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+        .vip-price {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--gold);
+        }
+        .vip-promo-desc {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #ffe082;
+            line-height: 1.5;
+            background: rgba(255, 213, 79, 0.1);
+            padding: 8px;
+            border-radius: 6px;
+        }
+        /* 會員功能與外觀雙欄 */
+        .vip-perks-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+        @media (max-width: 768px) {
+            .vip-perks-box { grid-template-columns: 1fr; }
+        }
+        .perks-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .perks-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #2e2e2e;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .perks-list li:last-child { border-bottom: none; }
+        .perks-list li::before {
+            content: "✦";
+            color: var(--accent);
+        }
+        .perks-list a {
+            color: var(--blue);
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        .showcase-img-wrap {
+            text-align: center;
+            background: #141414;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        .showcase-img-wrap img {
+            max-width: 100%;
+            max-height: 280px;
+            border-radius: 6px;
+            cursor: zoom-in;
+            object-fit: contain;
+        }
+        .showcase-caption {
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        /* 2. 遊戲金幣類 */
+        .coin-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+        }
+        .coin-rate {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .coin-min {
+            font-size: 14px;
+            background: #2c2c2c;
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 6px;
+            border: 1px solid #444;
+        }
+        .coin-tiers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+        .tier-card {
+            background: var(--card-sub);
+            border: 1px solid #383838;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+        .tier-amount {
+            font-size: 16px;
+            color: #ccc;
+            margin-bottom: 6px;
+        }
+        .tier-bonus {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--green);
+        }
+        .tier-total {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+        /* 3 & 4. 武器與裝備網格 */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 18px;
+        }
+        .item-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .item-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+        .item-img-box {
+            width: 100%;
+            height: 200px;
+            background-color: #141414;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .item-img-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            cursor: zoom-in;
+        }
+        .item-body {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .item-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+        .item-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+        .item-specs {
+            background-color: var(--card-sub);
+            border-radius: 8px;
+			 padding: 10px 12px;
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+        }
+        .spec-label { color: var(--text-muted); }
+        .spec-val { color: #e0e0e0; font-weight: bold; }
+        .footer-buy {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .footer-buy p { margin: 6px 0; color: #ccc; font-size: 15px; }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal img {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 8px;
+            border: 2px solid #555;
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px; right: 30px;
+            color: #fff;
+            font-size: 36px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>✦ 紅貓多元生存伺服器 — 會員贊助 ✦</h1>
+        <p>點擊商品圖片可放大檢視外觀與數值，購買請至官方 Discord 開設客服單 / 討論串</p>
+        <div class="top-links">
+            <a href="https://rycrin.github.io/commands/" target="_blank" class="top-btn">📖 伺服器指令表網站</a>
+            <a href="https://discord.gg/ydKqYJY2AU" target="_blank" class="top-btn discord">💬 前往 Discord 聯繫購買</a>
+        </div>
+    </header>
+
+    <div class="tabs" id="categoryTabs">
+        <button class="tab-btn active" data-target="all">全部項目</button>
+        <button class="tab-btn" data-target="sec-vip">1. 會員價格/功能類</button>
+        <button class="tab-btn" data-target="sec-coin">2. 遊戲金幣類</button>
+        <button class="tab-btn" data-target="sec-weapon">3. 超凡武器類</button>
+        <button class="tab-btn" data-target="sec-armor">4. 超凡裝備類</button>
+    </div>
+
+    <div class="section-block" id="sec-vip">
+        <h2 class="section-title">1. 會員價格 / 功能類（月費會員）</h2>
+        <div class="vip-grid">
+            <div class="vip-card">
+                <div class="vip-days">30 天會員</div>
+                <div class="vip-price">600 台幣</div>
+            </div>
+            <div class="vip-card promo">
+                <div class="promo-tag">🔥 限時特價活動</div>
+                <div class="vip-days">90 天會員</div>
+                <div class="vip-price">1,800 台幣</div>
+                <div class="vip-promo-desc">2026/12/12 - 2027/02/16 期間購買<br><strong>額外多贈送 1 個月（共 120 天）！</strong></div>
+            </div>
+            <div class="vip-card">
+                <div class="vip-days">180 天會員</div>
+                <div class="vip-price">3,400 台幣</div>
+            </div>
+            <div class="vip-card">
+                <div class="vip-days">365 天會員</div>
+                <div class="vip-price">6,500 台幣</div>
+            </div>
+        </div>
+
+        <div class="vip-perks-box">
+            <div>
+                <h3 style="margin-top: 0; color: var(--accent);">專屬會員功能與福利</h3>
+                <ul class="perks-list">
+                    <li>會員指令功能，請至 <a href="https://rycrin.github.io/commands/" target="_blank">本伺服器指令表網站</a> 查看</li>
+                    <li>免費包領地 <strong>100 x 100</strong>（購買後由管理員協助圈地贈送）</li>
+                    <li>可設定 Home 傳送點數量提升至：<strong>12 個</strong></li>
+                    <li>初次進服開通補貼：<strong>6,000 金幣 / 1,800 點卷</strong></li>
+                    <li>解鎖 <strong>會員掛機泡點池</strong> 專屬權限</li>
+                    <li>解鎖 <strong>會員賺錢副本</strong> 專屬權限</li>
+                    <li>解鎖 <strong>專享會員禮包</strong> 與會員兌換商店</li>
+                </ul>
+            </div>
+            <div class="showcase-img-wrap">
+                <img id="vipOutfitImg" alt="會員新套裝外觀" onclick="openModal(this.src)">
+                <div class="showcase-caption">▲ 會員新套裝外觀預覽（點擊圖片放大）</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-block" id="sec-coin">
+        <h2 class="section-title">2. 單品分類 — 遊戲金幣類</h2>
+        <div class="coin-box">
+            <div class="coin-rate">
+                <span>兌換比例：1 台幣 ＝ 1,000 遊戲幣</span>
+                <span class="coin-min">最低購買金額：600 台幣</span>
+            </div>
+            <div class="coin-tiers">
+                <div class="tier-card">
+                    <div class="tier-amount">累計購買 1,000 台幣</div>
+                    <div class="tier-bonus">加贈 20%</div>
+                    <div class="tier-total">共可獲得 1,200,000 遊戲幣</div>
+                </div>
+                <div class="tier-card">
+                    <div class="tier-amount">累計購買 2,000 台幣</div>
+                    <div class="tier-bonus">加贈 40%</div>
+                    <div class="tier-total">共可獲得 2,800,000 遊戲幣</div>
+                </div>
+                <div class="tier-card">
+                    <div class="tier-amount">累計購買 3,000 台幣</div>
+                    <div class="tier-bonus">加贈 60%</div>
+                    <div class="tier-total">共可獲得 4,800,000 遊戲幣</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-block" id="sec-weapon">
+        <h2 class="section-title">3. 超凡武器類</h2>
+        <div class="items-grid" id="weaponGrid"></div>
+    </div>
+
+    <div class="section-block" id="sec-armor">
+        <h2 class="section-title">
+            4. 超凡裝備類
+            <span class="section-warning">⚠ 以下套裝與裝備需先購買「會員」才可購買</span>
+        </h2>
+        <div class="items-grid" id="armorGrid"></div>
+    </div>
+
+    <div class="footer-buy">
+        <h3 style="margin: 0 0 10px 0; color: var(--gold);">如何購買贊助品項？</h3>
+        <p>請加入官方 Discord 群組並開啟客服單或討論串，提供您的 <strong>【遊戲 ID】</strong> 與 <strong>【欲購買的品項名稱】</strong> 即可辦理。</p>
+        <div style="margin-top: 15px;">
+            <a href="https://discord.gg/ydKqYJY2AU" target="_blank" class="top-btn discord">💬 立即加入 Discord 群組</a>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="imgModal" onclick="closeModal()">
+    <span class="modal-close">&times;</span>
+    <img id="modalImg" src="" alt="放大檢視">
+</div>
+
+<script>
+    document.getElementById('vipOutfitImg').src = encodeURI('新會員整套外觀.png');
+
+    const weaponsData = [
+        {
+            name: "雷神之槌S (基礎版)",
+            img: "雷神之槌.png",
+            price: "1,800 台幣",
+            specs: [
+                { label: "強化上限", val: "無法強化" },
+                { label: "鑲嵌孔數", val: "0 孔" },
+                { label: "武器技能", val: "右鍵施放" }
+            ]
+        },
+        {
+            name: "雷神之槌S (強化版)",
+            img: "雷神之槌S.png",
+            price: "4,000 台幣",
+            specs: [
+                { label: "強化上限", val: "可強化 +1000" },
+                { label: "鑲嵌孔數", val: "0 孔" },
+                { label: "武器技能", val: "右鍵施放" }
+            ]
+        },
+        {
+            name: "毒源闊劍 (強化版)",
+            img: "雷神之槌S.png",
+            price: "4,000 台幣",
+            specs: [
+                { label: "強化上限", val: "可強化 +2000" },
+                { label: "鑲嵌孔數", val: "5 孔" },
+                { label: "武器技能", val: "右鍵施放" }
+            ]
+        }
+    ];
+
+    const armorsData = [
+        {
+            name: "新會員頭盔",
+            img: "新會員頭盔.png",
+            price: "800 台幣",
+            specs: [
+                { label: "強化上限", val: "可強化 +500" },
+                { label: "鑲嵌孔數", val: "3 孔" }
+            ]
+        },
+        {
+            name: "新會員鎧甲",
+            img: "新會員鎧甲.png",
+            price: "800 台幣",
+            specs: [
+                { label: "強化上限", val: "可強化 +500" },
+                { label: "鑲嵌孔數", val: "3 孔" }
+            ]
+        },
+        {
+            name: "新會員腿甲",
+            img: "新會員腿甲.png",
+            price: "800 台幣",
+            specs: [
+                { label: "強化上限", val: "可強化 +500" },
+                { label: "鑲嵌孔數", val: "3 孔" }
+            ]
+        },
+        {
+            name: "新會員靴子",
+            img: "新會員靴子.png",
+            price: "800 台幣",
+            specs: [
+                { label: "強化上限", val: "可強化 +500" },
+                { label: "鑲嵌孔數", val: "3 孔" }
+            ]
+        },
+        {
+            name: "新會員長槍",
+            img: "新會員武器長槍.png",
+            price: "1,000 台幣",
+            specs: [
+                { label: "強化上限", val: "可強化 +1000" },
+                { label: "鑲嵌孔數", val: "5 孔" },
+                { label: "武器技能", val: "右鍵施放" }
+            ]
+        },
+        {
+            name: "新會員鐮刀",
+            img: "新會員武器鐮刀.png",
+            price: "1,000 台幣",
+            specs: [
+                { label: "強化上限", val: "可強化 +1000" },
+                { label: "鑲嵌孔數", val: "5 孔" },
+                { label: "武器技能", val: "右鍵施放" }
+            ]
+        },
+        {
+            name: "新會員翅膀",
+            img: "新會員翅膀.png",
+            price: "600 台幣",
+            specs: [
+                { label: "強化上限", val: "可強化 +100" },
+                { label: "鑲嵌孔數", val: "5 孔" }
+            ]
+        },
+        {
+            name: "新會員寶石",
+            img: "新會員寶石.png",
+            price: "400 台幣",
+            specs: [
+                { label: "購買資格", val: "需具備會員身分" }
+            ]
+        }
+    ];
+
+    function renderItems(list, containerId) {
+        const container = document.getElementById(containerId);
+        list.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'item-card';
+
+            const imgBox = document.createElement('div');
+            imgBox.className = 'item-img-box';
+            const img = document.createElement('img');
+            img.src = encodeURI(item.img);
+            img.alt = item.name;
+            img.onclick = function() { openModal(img.src); };
+            imgBox.appendChild(img);
+
+            const body = document.createElement('div');
+			body.className = 'item-body';
+
+            const topInfo = document.createElement('div');
+            const title = document.createElement('div');
+            title.className = 'item-name';
+            title.textContent = item.name;
+
+            const price = document.createElement('div');
+            price.className = 'item-price';
+            price.textContent = item.price;
+
+            topInfo.appendChild(title);
+            topInfo.appendChild(price);
+
+            const specsBox = document.createElement('div');
+            specsBox.className = 'item-specs';
+            item.specs.forEach(s => {
+                const row = document.createElement('div');
+                row.className = 'spec-row';
+                const lbl = document.createElement('span');
+                lbl.className = 'spec-label';
+                lbl.textContent = s.label;
+                const val = document.createElement('span');
+                val.className = 'spec-val';
+                val.textContent = s.val;
+                row.appendChild(lbl);
+                row.appendChild(val);
+                specsBox.appendChild(row);
+            });
+
+            body.appendChild(topInfo);
+            body.appendChild(specsBox);
+
+            card.appendChild(imgBox);
+            card.appendChild(body);
+            container.appendChild(card);
+        });
+    }
+
+    renderItems(weaponsData, 'weaponGrid');
+    renderItems(armorsData, 'armorGrid');
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.section-block');
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tabBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const target = btn.getAttribute('data-target');
+
+            sections.forEach(sec => {
+                if (target === 'all' || sec.id === target) {
+                    sec.style.display = 'block';
+                } else {
+                    sec.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    function openModal(src) {
+        const modal = document.getElementById('imgModal');
+        document.getElementById('modalImg').src = src;
+        modal.style.display = 'flex';
+    }
+    function closeModal() {
+        document.getElementById('imgModal').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
